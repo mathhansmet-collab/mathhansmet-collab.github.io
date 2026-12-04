@@ -2,184 +2,171 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mobilité & Sorties PMR — Portail</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Déplacements &amp; Sorties PMR — Accueil</title>
+  <meta name="description" content="Portail de l'écosystème PMR : GPS PMR pour se déplacer en fauteuil roulant, Roule & Sors pour trouver des sorties et balades accessibles.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PMR">
   <style>
     :root {
       --bg: #0f172a;
       --card: #1e293b;
+      --card-hover: #26354d;
       --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent-gps: #3b82f6;
-      --accent-gps-hover: #2563eb;
-      --accent-sorties: #10b981;
-      --accent-sorties-hover: #059669;
+      --muted: #cbd5e1;          /* 9,9:1 sur --card */
+      --gps: #60a5fa;
+      --sorties: #34d399;
+      --focus: #fde047;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f1f5f9; --card: #ffffff; --card-hover: #e8eef6;
+        --text: #0f172a; --muted: #334155;
+        --gps: #1d4ed8; --sorties: #047857; --focus: #b45309;
+      }
+    }
+    @media (prefers-contrast: more) {
+      :root { --bg: #000; --card: #000; --card-hover: #111; --text: #fff; --muted: #fff; --gps: #7dd3fc; --sorties: #6ee7b7; --focus: #ff0; }
+      .app-card { border-color: #fff !important; }
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 1.5rem;
+      padding: calc(1.5rem + env(safe-area-inset-top)) 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
       line-height: 1.5;
+      font-size: 1.0625rem;
     }
 
-    main {
-      width: 100%;
-      max-width: 520px;
-      text-align: center;
-    }
-
-    header {
-      margin-bottom: 2rem;
-    }
+    main { width: 100%; max-width: 560px; text-align: center; }
+    header { margin-bottom: 2rem; }
 
     .badge {
       display: inline-block;
-      background: rgba(59, 130, 246, 0.15);
-      color: #60a5fa;
-      padding: 0.35rem 0.85rem;
+      border: 1px solid currentColor;
+      color: var(--gps);
+      padding: .35rem .9rem;
       border-radius: 999px;
-      font-size: 0.875rem;
-      font-weight: 600;
-      margin-bottom: 0.75rem;
+      font-size: .95rem;
+      font-weight: 700;
+      margin-bottom: .9rem;
     }
 
-    h1 {
-      font-size: 1.85rem;
-      font-weight: 800;
-      margin-bottom: 0.5rem;
-    }
+    h1 { font-size: clamp(1.7rem, 6vw, 2.2rem); font-weight: 800; line-height: 1.2; margin-bottom: .5rem; }
+    .subtitle { color: var(--muted); font-size: 1.1rem; }
 
-    p.subtitle {
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    .apps-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
+    .apps { list-style: none; display: grid; gap: 1.25rem; }
 
     .app-card {
       display: flex;
       align-items: center;
       gap: 1.25rem;
-      background-color: var(--card);
-      border: 2px solid transparent;
-      border-radius: 1.25rem;
+      min-height: 120px;               /* cible tactile très large (fauteuil, tremblements) */
       padding: 1.5rem;
-      text-decoration: none;
+      background: var(--card);
+      border: 3px solid transparent;
+      border-radius: 1.5rem;
       color: var(--text);
+      text-decoration: none;
       text-align: left;
-      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-      min-height: 100px;
+      box-shadow: 0 6px 20px rgba(0,0,0,.18);
+      transition: background-color .15s ease, border-color .15s ease, transform .15s ease;
+      -webkit-tap-highlight-color: transparent;
     }
-
-    .app-card:hover,
-    .app-card:focus-visible {
-      transform: translateY(-3px);
-      outline: none;
-    }
-
-    .app-card.gps:hover,
-    .app-card.gps:focus-visible {
-      border-color: var(--accent-gps);
-      background-color: #1e293b;
-    }
-
-    .app-card.sorties:hover,
-    .app-card.sorties:focus-visible {
-      border-color: var(--accent-sorties);
-      background-color: #1e293b;
-    }
+    .app-card.gps { border-color: color-mix(in srgb, var(--gps) 45%, transparent); }
+    .app-card.sorties { border-color: color-mix(in srgb, var(--sorties) 45%, transparent); }
+    .app-card:hover { background: var(--card-hover); }
+    .app-card.gps:hover { border-color: var(--gps); }
+    .app-card.sorties:hover { border-color: var(--sorties); }
+    .app-card:active { transform: scale(.985); }
+    .app-card:focus-visible { outline: 4px solid var(--focus); outline-offset: 4px; }
 
     .icon-box {
-      font-size: 2.25rem;
-      width: 64px;
-      height: 64px;
-      border-radius: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       flex-shrink: 0;
+      display: grid; place-items: center;
+      width: 72px; height: 72px;
+      border-radius: 1.1rem;
+      font-size: 2.4rem;
     }
+    .gps .icon-box { background: color-mix(in srgb, var(--gps) 20%, transparent); }
+    .sorties .icon-box { background: color-mix(in srgb, var(--sorties) 20%, transparent); }
 
-    .gps .icon-box {
-      background: rgba(59, 130, 246, 0.2);
+    .app-info h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: .2rem; }
+    .gps h2 { color: var(--gps); }
+    .sorties h2 { color: var(--sorties); }
+    .app-info p { color: var(--muted); font-size: 1rem; }
+
+    .arrow { margin-left: auto; font-size: 1.8rem; color: var(--muted); }
+
+    footer { margin-top: 2.5rem; color: var(--muted); font-size: .95rem; }
+
+    @media (max-width: 380px) {
+      .app-card { padding: 1.1rem; gap: .9rem; }
+      .icon-box { width: 56px; height: 56px; font-size: 1.9rem; }
+      .arrow { display: none; }
     }
-
-    .sorties .icon-box {
-      background: rgba(16, 185, 129, 0.2);
-    }
-
-    .app-info h2 {
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-    }
-
-    .app-info p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .arrow {
-      margin-left: auto;
-      font-size: 1.5rem;
-      color: var(--muted);
-    }
-
-    footer {
-      margin-top: 2.5rem;
-      color: var(--muted);
-      font-size: 0.85rem;
+    @media (prefers-reduced-motion: reduce) {
+      .app-card { transition: none; }
+      .app-card:active { transform: none; }
     }
   </style>
 </head>
 <body>
-  <main>
+  <main id="main">
     <header>
-      <span class="badge">♿ Écosystème Accessibilité</span>
-      <h1>Déplacements & Sorties PMR</h1>
-      <p class="subtitle">Choisissez votre outil pour vous déplacer ou trouver un lieu accessible.</p>
+      <p class="badge"><span aria-hidden="true">♿</span> Écosystème accessibilité</p>
+      <h1>Déplacements &amp; Sorties PMR</h1>
+      <p class="subtitle">Choisissez votre outil pour vous déplacer ou trouver un lieu accessible en fauteuil.</p>
     </header>
 
-    <div class="apps-grid">
-      <a href="https://github.io" class="app-card gps">
-        <div class="icon-box" aria-hidden="true">🧭</div>
-        <div class="app-info">
-          <h2>Ouvrir GPS PMR</h2>
-          <p>Navigation fauteuil, pentes, vraies entrées accessibles et stationnement PMR.</p>
-        </div>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a href="https://github.io" class="app-card sorties">
-        <div class="icon-box" aria-hidden="true">🎉</div>
-        <div class="app-info">
-          <h2>Ouvrir Roule & Sors</h2>
-          <p>Concerts, soirées, événements culturels et balades accessibles vérifiées.</p>
-        </div>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-    </div>
+    <nav aria-label="Applications de l'écosystème">
+      <ul class="apps">
+        <li>
+          <a href="GPS_PMR/" class="app-card gps">
+            <span class="icon-box" aria-hidden="true">🗺</span>
+            <div class="app-info">
+              <h2>GPS PMR</h2>
+              <p>Navigation, guidage et accessibilité : pentes, vraies entrées PMR, stationnement.</p>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="roule-et-sors/" class="app-card sorties">
+            <span class="icon-box" aria-hidden="true">🎉</span>
+            <div class="app-info">
+              <h2>Roule &amp; Sors</h2>
+              <p>Sorties, événements et balades accessibles, vérifiés par la communauté.</p>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
 
     <footer>
       <p>Outils gratuits et collaboratifs conçus pour l'autonomie en fauteuil roulant.</p>
     </footer>
   </main>
+
+  <script>
+    // Hors-ligne : le portail reste accessible sans réseau (le service worker ne gère QUE les fichiers du portail).
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+    }
+  </script>
 </body>
 </html>
