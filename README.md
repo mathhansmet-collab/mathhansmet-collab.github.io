@@ -5,7 +5,7 @@ Page d'accueil de l'écosystème, servie à la racine : https://mathhansmet-coll
 | Application | Dépôt | Adresse |
 |---|---|---|
 | 🗺 GPS PMR | `GPS_PMR` | `/GPS_PMR/` |
-| 🎉 Roule & Sors | `roule-et-sors` | `/roule-et-sors/` |
+| 🎉 Roule & Sors | `roule-et-sors` | `/roule-et-sors/#sorties` |
 
 ## Passerelle Roule & Sors → GPS PMR
 Roule & Sors ouvre `../GPS_PMR/?dest_lat=LAT&dest_lon=LON&dest_name=NOM&dest_addr=ADRESSE`.

@@ -17,6 +17,6 @@
   ],
   "shortcuts": [
     { "name": "GPS PMR", "url": "./GPS_PMR/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Roule & Sors", "url": "./roule-et-sors/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Roule & Sors", "url": "./roule-et-sors/#sorties", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

@@ -3,7 +3,7 @@
    Il ne répond QU'AUX fichiers du portail ci-dessous et laisse passer tout le reste sans y toucher :
    chaque application garde son propre service worker et son propre mode hors-ligne.
    Pensez à incrémenter VERSION à chaque mise en ligne du portail. */
-const VERSION = "portail-v1";
+const VERSION = "portail-v2";
 const FILES = ["/", "/index.html", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png", "/icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
